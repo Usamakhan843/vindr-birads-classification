@@ -1,0 +1,34 @@
+# Design settings shared by every model. Changing any of these changes the experiment.
+# Machine settings (images per step, workers, data folder) are command-line options of
+# scripts/train.py and do not change the experiment.
+
+# Input (see the technical report, section 2.1)
+img_height: 1280
+img_width: 768
+
+# Optimisation
+epochs: 12
+effective_batch: 16        # images behind each weight update = images per step x accumulated steps
+lr: 5.0e-5                 # peak learning rate (AdamW)
+min_lr: 1.0e-6
+weight_decay: 0.05
+warmup_epochs: 1           # linear warm-up, then cosine decay
+grad_clip: 1.0
+drop_path_rate: 0.1
+amp: true                  # mixed precision
+
+# Class imbalance: share of positive images drawn in training (natural share is 9.3 %)
+positive_fraction: 0.25
+
+# Model selection on the validation set
+patience: 4                # stop if validation ROC-AUC has not improved for this many epochs
+
+# Augmentation, training only
+augment:
+  rotate_deg: 10           # +- degrees
+  scale: 0.10              # +- 10 %
+  shift: 0.04              # +- 4 % of width / height
+  gamma: 0.20              # gamma drawn from exp(+-0.2)
+  gain: 0.10               # +- 10 % brightness gain
+
+seed: 42

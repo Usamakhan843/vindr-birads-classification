@@ -1,0 +1,47 @@
+# Images and labels are not redistributed (see README, Data)
+data/
+
+# Weights
+*.pt
+*.pth
+
+# Outputs: only summaries without image IDs, labels or pictures are shared.
+# Kept local: weights, per-image predictions and scores, feature caches, heat-map panels,
+# and the audit files that list IDs (image_stats.csv, linked_ids.csv).
+outputs/*
+!outputs/audit/
+outputs/audit/*
+!outputs/audit/labels_report.md
+!outputs/audit/images_report.md
+!outputs/audit/data_record.md
+!outputs/runs/
+outputs/runs/*/*
+!outputs/runs/*/run.json
+!outputs/runs/*/log.csv
+!outputs/eval/
+outputs/eval/*
+!outputs/eval/test/
+outputs/eval/test/*
+!outputs/eval/test/summary.md
+!outputs/eval/test/metrics.json
+!outputs/eval/test/thresholds.json
+!outputs/eval/test/calibration_bins.md
+!outputs/gradcam/
+outputs/gradcam/*
+!outputs/gradcam/test/
+outputs/gradcam/test/*/*
+!outputs/gradcam/test/*/pointing.json
+
+# Pictures: only the figures of the report
+*.png
+!docs/figures/*.png
+
+# Python and editor files
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.vscode/
+.idea/
+*.egg-info/

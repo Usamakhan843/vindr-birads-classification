@@ -1,0 +1,31 @@
+{
+  "convnext_tiny_frozen": {
+    "calibration_a": 0.9437366969347258,
+    "calibration_b": -1.1688773676235062,
+    "threshold_primary": 0.04171674237298319,
+    "threshold_youden": 0.09373319917075806
+  },
+  "swinv2_tiny_frozen": {
+    "calibration_a": 0.8902579747087311,
+    "calibration_b": -1.2262376151229377,
+    "threshold_primary": 0.04949336639960372,
+    "threshold_youden": 0.08066599891841471
+  },
+  "convnext_tiny": {
+    "calibration_a": 0.5982356577005948,
+    "calibration_b": -1.2778221940246675,
+    "threshold_primary": 0.03422087247206553,
+    "threshold_youden": 0.0917861392661969
+  },
+  "swinv2_tiny": {
+    "calibration_a": 0.5945129197189147,
+    "calibration_b": -1.2720022689415809,
+    "threshold_primary": 0.04152115609340096,
+    "threshold_youden": 0.07897298935829941
+  },
+  "ensemble": {
+    "rule": "mean of the calibrated probabilities of convnext_tiny and swinv2_tiny",
+    "threshold_primary": 0.0404676193450101,
+    "threshold_youden": 0.13882117411255232
+  }
+}

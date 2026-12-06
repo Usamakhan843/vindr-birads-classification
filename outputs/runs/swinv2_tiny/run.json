@@ -1,0 +1,53 @@
+{
+  "config": {
+    "img_height": 1280,
+    "img_width": 768,
+    "epochs": 12,
+    "effective_batch": 16,
+    "lr": 5e-05,
+    "min_lr": 1e-06,
+    "weight_decay": 0.05,
+    "warmup_epochs": 1,
+    "grad_clip": 1.0,
+    "drop_path_rate": 0.1,
+    "amp": true,
+    "positive_fraction": 0.25,
+    "patience": 4,
+    "augment": {
+      "rotate_deg": 10,
+      "scale": 0.1,
+      "shift": 0.04,
+      "gamma": 0.2,
+      "gain": 0.1
+    },
+    "seed": 42,
+    "name": "swinv2_tiny",
+    "model": "swinv2_tiny_window8_256.ms_in1k"
+  },
+  "machine": {
+    "batch_size": 2,
+    "accumulated_steps": 8,
+    "workers": 3,
+    "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "versions": {
+    "python": "3.11.9",
+    "torch": "2.11.0+cu128",
+    "timm": "1.0.31",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3"
+  },
+  "data": {
+    "train_images": 12659,
+    "train_positive": 1173,
+    "val_images": 3166,
+    "val_positive": 297
+  },
+  "parameters": 27578923,
+  "best_epoch": 7,
+  "best_val_roc_auc": 0.791386034153549,
+  "epochs_run": 11,
+  "stop_reason": "early stop: no improvement for 4 epochs",
+  "hours": 5.39
+}

@@ -1,0 +1,4 @@
+# Swin Transformer V2 Tiny (about 28 million parameters), ImageNet-1k pretrained, window 8.
+# Everything else comes from configs/recipe.yaml.
+name: swinv2_tiny
+model: swinv2_tiny_window8_256.ms_in1k

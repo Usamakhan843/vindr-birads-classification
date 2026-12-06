@@ -1,0 +1,4 @@
+# ConvNeXt Tiny (about 28 million parameters), ImageNet-22k pretrained, fine-tuned on ImageNet-1k.
+# Everything else comes from configs/recipe.yaml.
+name: convnext_tiny
+model: convnext_tiny.fb_in22k_ft_in1k

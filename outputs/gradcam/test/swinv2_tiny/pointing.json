@@ -1,0 +1,29 @@
+{
+  "model": "swinv2_tiny",
+  "eval_set": "test",
+  "threshold": 0.04152115609340096,
+  "positive_images_with_a_box_in_the_label_file": 357,
+  "images_left_out_no_usable_box": 3,
+  "boxes_left_out_no_area": 5,
+  "all_positive_images_with_a_box": {
+    "images": 354,
+    "hottest_point_in_a_box": 0.432,
+    "empty_heat_maps_counted_as_misses": 17,
+    "mean_share_of_heat_in_boxes": 0.222,
+    "mean_share_of_image_covered_by_boxes": 0.059
+  },
+  "flagged_by_the_model": {
+    "images": 323,
+    "hottest_point_in_a_box": 0.471,
+    "empty_heat_maps_counted_as_misses": 6,
+    "mean_share_of_heat_in_boxes": 0.241,
+    "mean_share_of_image_covered_by_boxes": 0.064
+  },
+  "missed_by_the_model": {
+    "images": 31,
+    "hottest_point_in_a_box": 0.032,
+    "empty_heat_maps_counted_as_misses": 11,
+    "mean_share_of_heat_in_boxes": 0.021,
+    "mean_share_of_image_covered_by_boxes": 0.015
+  }
+}

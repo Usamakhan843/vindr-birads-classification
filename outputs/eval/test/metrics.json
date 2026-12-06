@@ -1,0 +1,804 @@
+{
+  "eval_set": "test",
+  "images": 4000,
+  "positive": 384,
+  "patients": 1000,
+  "bootstrap": 2000,
+  "fixed_on_validation": {
+    "convnext_tiny_frozen": {
+      "calibration_a": 0.9437366969347258,
+      "calibration_b": -1.1688773676235062,
+      "threshold_primary": 0.04171674237298319,
+      "threshold_youden": 0.09373319917075806
+    },
+    "swinv2_tiny_frozen": {
+      "calibration_a": 0.8902579747087311,
+      "calibration_b": -1.2262376151229377,
+      "threshold_primary": 0.04949336639960372,
+      "threshold_youden": 0.08066599891841471
+    },
+    "convnext_tiny": {
+      "calibration_a": 0.5982356577005948,
+      "calibration_b": -1.2778221940246675,
+      "threshold_primary": 0.03422087247206553,
+      "threshold_youden": 0.0917861392661969
+    },
+    "swinv2_tiny": {
+      "calibration_a": 0.5945129197189147,
+      "calibration_b": -1.2720022689415809,
+      "threshold_primary": 0.04152115609340096,
+      "threshold_youden": 0.07897298935829941
+    },
+    "ensemble": {
+      "rule": "mean of the calibrated probabilities of convnext_tiny and swinv2_tiny",
+      "threshold_primary": 0.0404676193450101,
+      "threshold_youden": 0.13882117411255232
+    }
+  },
+  "results": {
+    "convnext_tiny_frozen": {
+      "roc_auc": 0.726592747511062,
+      "pr_auc": 0.32335549014396425,
+      "primary": {
+        "tp": 348,
+        "fp": 2603,
+        "fn": 36,
+        "tn": 1013,
+        "sensitivity": 0.90625,
+        "specificity": 0.28014380530973454,
+        "precision": 0.11792612673669943,
+        "npv": 0.9656816015252622,
+        "f1": 0.20869565217391303
+      },
+      "youden": {
+        "tp": 236,
+        "fp": 1081,
+        "fn": 148,
+        "tn": 2535,
+        "sensitivity": 0.6145833333333334,
+        "specificity": 0.7010508849557522,
+        "precision": 0.1791951404707669,
+        "npv": 0.9448378680581438,
+        "f1": 0.2774838330393886
+      },
+      "ece": 0.009320046133360025,
+      "brier": 0.07671712853984733,
+      "ece_before": 0.11649252830031202,
+      "brier_before": 0.0945212762024562,
+      "ci": {
+        "roc_auc": [
+          0.6904501913052443,
+          0.7630891287387501
+        ],
+        "pr_auc": [
+          0.2637469170514349,
+          0.3928339767472622
+        ],
+        "sensitivity": [
+          0.8700498764124294,
+          0.9405485324033711
+        ],
+        "specificity": [
+          0.2611164102498429,
+          0.2985747043979382
+        ],
+        "precision": [
+          0.10275364598588767,
+          0.13312706476215394
+        ],
+        "npv": [
+          0.9514731446472839,
+          0.9789882589463117
+        ],
+        "f1": [
+          0.1846383291662186,
+          0.2325736891788257
+        ]
+      }
+    },
+    "swinv2_tiny_frozen": {
+      "roc_auc": 0.7235607946165191,
+      "pr_auc": 0.33594826802475763,
+      "primary": {
+        "tp": 327,
+        "fp": 2416,
+        "fn": 57,
+        "tn": 1200,
+        "sensitivity": 0.8515625,
+        "specificity": 0.33185840707964603,
+        "precision": 0.11921254101348888,
+        "npv": 0.954653937947494,
+        "f1": 0.2091461464662616
+      },
+      "youden": {
+        "tp": 268,
+        "fp": 1374,
+        "fn": 116,
+        "tn": 2242,
+        "sensitivity": 0.6979166666666666,
+        "specificity": 0.6200221238938053,
+        "precision": 0.16321559074299635,
+        "npv": 0.9508057675996607,
+        "f1": 0.26456071076011844
+      },
+      "ece": 0.006943460808181814,
+      "brier": 0.07619956519688209,
+      "ece_before": 0.11905900876428602,
+      "brier_before": 0.09456056837453505,
+      "ci": {
+        "roc_auc": [
+          0.6861308325452194,
+          0.7624205432388431
+        ],
+        "pr_auc": [
+          0.2770260007757485,
+          0.40077604935488087
+        ],
+        "sensitivity": [
+          0.8056801588318176,
+          0.894594925808161
+        ],
+        "specificity": [
+          0.3125686388756467,
+          0.35262198370759107
+        ],
+        "precision": [
+          0.10384627647938678,
+          0.1345009793033441
+        ],
+        "npv": [
+          0.9395169434357739,
+          0.9688032215862633
+        ],
+        "f1": [
+          0.18463348884443698,
+          0.23288139489345033
+        ]
+      }
+    },
+    "convnext_tiny": {
+      "roc_auc": 0.788850407333149,
+      "pr_auc": 0.49295350577202224,
+      "primary": {
+        "tp": 349,
+        "fp": 2421,
+        "fn": 35,
+        "tn": 1195,
+        "sensitivity": 0.9088541666666666,
+        "specificity": 0.33047566371681414,
+        "precision": 0.1259927797833935,
+        "npv": 0.9715447154471545,
+        "f1": 0.22130627774254916
+      },
+      "youden": {
+        "tp": 246,
+        "fp": 702,
+        "fn": 138,
+        "tn": 2914,
+        "sensitivity": 0.640625,
+        "specificity": 0.8058628318584071,
+        "precision": 0.25949367088607594,
+        "npv": 0.95478374836173,
+        "f1": 0.36936936936936937
+      },
+      "ece": 0.008426495481201784,
+      "brier": 0.06526121622407066,
+      "ece_before": 0.059562428592420315,
+      "brier_before": 0.08003779642197785,
+      "ci": {
+        "roc_auc": [
+          0.7516796048950541,
+          0.8263432955960553
+        ],
+        "pr_auc": [
+          0.4329723725345949,
+          0.5554718025187722
+        ],
+        "sensitivity": [
+          0.8664875969426324,
+          0.9462206527119722
+        ],
+        "specificity": [
+          0.307053568768012,
+          0.35290071408260787
+        ],
+        "precision": [
+          0.11021027533475597,
+          0.14218620441616497
+        ],
+        "npv": [
+          0.958152586098786,
+          0.9835039778057719
+        ],
+        "f1": [
+          0.19582520079410412,
+          0.2463687893317528
+        ]
+      }
+    },
+    "swinv2_tiny": {
+      "roc_auc": 0.8044872902839232,
+      "pr_auc": 0.5035263850129778,
+      "primary": {
+        "tp": 343,
+        "fp": 2359,
+        "fn": 41,
+        "tn": 1257,
+        "sensitivity": 0.8932291666666666,
+        "specificity": 0.3476216814159292,
+        "precision": 0.12694300518134716,
+        "npv": 0.9684129429892142,
+        "f1": 0.22229423201555412
+      },
+      "youden": {
+        "tp": 262,
+        "fp": 758,
+        "fn": 122,
+        "tn": 2858,
+        "sensitivity": 0.6822916666666666,
+        "specificity": 0.7903761061946902,
+        "precision": 0.2568627450980392,
+        "npv": 0.9590604026845637,
+        "f1": 0.3732193732193732
+      },
+      "ece": 0.005546148892544981,
+      "brier": 0.06445746405118158,
+      "ece_before": 0.04343096433505889,
+      "brier_before": 0.07350167903840102,
+      "ci": {
+        "roc_auc": [
+          0.7692653355226237,
+          0.8400736151228263
+        ],
+        "pr_auc": [
+          0.4423636929533574,
+          0.5663373850272128
+        ],
+        "sensitivity": [
+          0.8503105095541402,
+          0.9340659340659341
+        ],
+        "specificity": [
+          0.3250961341231558,
+          0.3705257729825191
+        ],
+        "precision": [
+          0.11082279402099413,
+          0.14351249470684505
+        ],
+        "npv": [
+          0.9551994435857806,
+          0.9808725920648402
+        ],
+        "f1": [
+          0.19713229460998852,
+          0.24779996054677528
+        ]
+      }
+    },
+    "ensemble": {
+      "roc_auc": 0.8085699840984513,
+      "pr_auc": 0.5212585377381581,
+      "primary": {
+        "tp": 350,
+        "fp": 2370,
+        "fn": 34,
+        "tn": 1246,
+        "sensitivity": 0.9114583333333334,
+        "specificity": 0.34457964601769914,
+        "precision": 0.12867647058823528,
+        "npv": 0.9734375,
+        "f1": 0.22551546391752578
+      },
+      "youden": {
+        "tp": 216,
+        "fp": 325,
+        "fn": 168,
+        "tn": 3291,
+        "sensitivity": 0.5625,
+        "specificity": 0.9101216814159292,
+        "precision": 0.39926062846580407,
+        "npv": 0.9514310494362532,
+        "f1": 0.46702702702702703
+      },
+      "ece": 0.007961839589768562,
+      "brier": 0.0632798280328373,
+      "ci": {
+        "roc_auc": [
+          0.7735004189956313,
+          0.843978844313323
+        ],
+        "pr_auc": [
+          0.4600533960249692,
+          0.5831002941423455
+        ],
+        "sensitivity": [
+          0.8708711022480058,
+          0.9473717105263157
+        ],
+        "specificity": [
+          0.32217580618314307,
+          0.367753815516986
+        ],
+        "precision": [
+          0.11288349902326791,
+          0.14508457870821673
+        ],
+        "npv": [
+          0.9599037198277502,
+          0.9848
+        ],
+        "f1": [
+          0.200461591826382,
+          0.2507158418923125
+        ]
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "a": "convnext_tiny",
+      "b": "swinv2_tiny",
+      "delta_auc": -0.015636882950774145,
+      "ci": [
+        -0.037567726723427564,
+        0.004831198038393625
+      ],
+      "p_bootstrap": 0.146
+    },
+    {
+      "a": "convnext_tiny",
+      "b": "ensemble",
+      "delta_auc": -0.019719576765302227,
+      "ci": [
+        -0.032112135606112174,
+        -0.008525885611688098
+      ],
+      "p_bootstrap": 0.0
+    },
+    {
+      "a": "swinv2_tiny",
+      "b": "ensemble",
+      "delta_auc": -0.004082693814528082,
+      "ci": [
+        -0.015567767257372042,
+        0.007514306376853349
+      ],
+      "p_bootstrap": 0.49
+    },
+    {
+      "a": "convnext_tiny",
+      "b": "convnext_tiny_frozen",
+      "delta_auc": 0.062257659822087086,
+      "ci": [
+        0.028164745636879242,
+        0.09604750319633913
+      ],
+      "p_bootstrap": 0.0
+    },
+    {
+      "a": "swinv2_tiny",
+      "b": "swinv2_tiny_frozen",
+      "delta_auc": 0.08092649566740406,
+      "ci": [
+        0.04995686205482559,
+        0.11360094582212894
+      ],
+      "p_bootstrap": 0.0
+    }
+  ],
+  "levels": {
+    "convnext_tiny_frozen": {
+      "breast": 0.7401782010508849,
+      "patient": 0.7092303543356289
+    },
+    "swinv2_tiny_frozen": {
+      "breast": 0.7538529567662241,
+      "patient": 0.7448349349803658
+    },
+    "convnext_tiny": {
+      "breast": 0.8060313537057522,
+      "patient": 0.791420828646789
+    },
+    "swinv2_tiny": {
+      "breast": 0.8292297543325959,
+      "patient": 0.8156527287198005
+    },
+    "ensemble": {
+      "breast": 0.8272247764564896,
+      "patient": 0.8111832455222947
+    }
+  },
+  "subgroups": {
+    "All images": {
+      "n": 4000,
+      "positive": 384,
+      "convnext_tiny_frozen": {
+        "roc_auc": 0.726592747511062,
+        "sensitivity": 0.90625,
+        "specificity": 0.28014380530973454
+      },
+      "swinv2_tiny_frozen": {
+        "roc_auc": 0.7235607946165191,
+        "sensitivity": 0.8515625,
+        "specificity": 0.33185840707964603
+      },
+      "convnext_tiny": {
+        "roc_auc": 0.788850407333149,
+        "sensitivity": 0.9088541666666666,
+        "specificity": 0.33047566371681414
+      },
+      "swinv2_tiny": {
+        "roc_auc": 0.8044872902839232,
+        "sensitivity": 0.8932291666666666,
+        "specificity": 0.3476216814159292
+      },
+      "ensemble": {
+        "roc_auc": 0.8085699840984513,
+        "sensitivity": 0.9114583333333334,
+        "specificity": 0.34457964601769914
+      }
+    },
+    "View CC": {
+      "n": 2000,
+      "positive": 192,
+      "convnext_tiny_frozen": {
+        "roc_auc": 0.7261116680494101,
+        "sensitivity": 0.9166666666666666,
+        "specificity": 0.2842920353982301
+      },
+      "swinv2_tiny_frozen": {
+        "roc_auc": 0.7387147976585545,
+        "sensitivity": 0.8697916666666666,
+        "specificity": 0.32964601769911506
+      },
+      "convnext_tiny": {
+        "roc_auc": 0.7747395833333333,
+        "sensitivity": 0.9270833333333334,
+        "specificity": 0.2743362831858407
+      },
+      "swinv2_tiny": {
+        "roc_auc": 0.7895968726954277,
+        "sensitivity": 0.90625,
+        "specificity": 0.2881637168141593
+      },
+      "ensemble": {
+        "roc_auc": 0.7946784545538349,
+        "sensitivity": 0.9166666666666666,
+        "specificity": 0.28263274336283184
+      }
+    },
+    "View MLO": {
+      "n": 2000,
+      "positive": 192,
+      "convnext_tiny_frozen": {
+        "roc_auc": 0.7264343081674041,
+        "sensitivity": 0.8958333333333334,
+        "specificity": 0.27599557522123896
+      },
+      "swinv2_tiny_frozen": {
+        "roc_auc": 0.7086458909476401,
+        "sensitivity": 0.8333333333333334,
+        "specificity": 0.334070796460177
+      },
+      "convnext_tiny": {
+        "roc_auc": 0.8024174963126843,
+        "sensitivity": 0.890625,
+        "specificity": 0.3866150442477876
+      },
+      "swinv2_tiny": {
+        "roc_auc": 0.8192797635508848,
+        "sensitivity": 0.8802083333333334,
+        "specificity": 0.40707964601769914
+      },
+      "ensemble": {
+        "roc_auc": 0.8228230434181416,
+        "sensitivity": 0.90625,
+        "specificity": 0.4065265486725664
+      }
+    },
+    "Scans 3580 px high": {
+      "n": 160,
+      "positive": 54,
+      "convnext_tiny_frozen": {
+        "roc_auc": 0.8708944793850454,
+        "sensitivity": 1.0,
+        "specificity": 0.07547169811320754
+      },
+      "swinv2_tiny_frozen": {
+        "roc_auc": 0.8261705101327742,
+        "sensitivity": 1.0,
+        "specificity": 0.1320754716981132
+      },
+      "convnext_tiny": {
+        "roc_auc": 0.8883647798742139,
+        "sensitivity": 0.9814814814814815,
+        "specificity": 0.0660377358490566
+      },
+      "swinv2_tiny": {
+        "roc_auc": 0.898759608665269,
+        "sensitivity": 0.9814814814814815,
+        "specificity": 0.0660377358490566
+      },
+      "ensemble": {
+        "roc_auc": 0.8972746331236896,
+        "sensitivity": 0.9814814814814815,
+        "specificity": 0.04716981132075472
+      }
+    },
+    "Other scans": {
+      "n": 3840,
+      "positive": 330,
+      "convnext_tiny_frozen": {
+        "roc_auc": 0.6977372010705345,
+        "sensitivity": 0.8909090909090909,
+        "specificity": 0.2863247863247863
+      },
+      "swinv2_tiny_frozen": {
+        "roc_auc": 0.6949633082966417,
+        "sensitivity": 0.8272727272727273,
+        "specificity": 0.3378917378917379
+      },
+      "convnext_tiny": {
+        "roc_auc": 0.7692480359147026,
+        "sensitivity": 0.896969696969697,
+        "specificity": 0.3384615384615385
+      },
+      "swinv2_tiny": {
+        "roc_auc": 0.7859785893119227,
+        "sensitivity": 0.8787878787878788,
+        "specificity": 0.3561253561253561
+      },
+      "ensemble": {
+        "roc_auc": 0.7909039109039109,
+        "sensitivity": 0.9,
+        "specificity": 0.35356125356125356
+      }
+    },
+    "Density A": {
+      "n": 20,
+      "positive": 0,
+      "convnext_tiny_frozen": {
+        "roc_auc": null,
+        "sensitivity": null,
+        "specificity": 0.45
+      },
+      "swinv2_tiny_frozen": {
+        "roc_auc": null,
+        "sensitivity": null,
+        "specificity": 0.45
+      },
+      "convnext_tiny": {
+        "roc_auc": null,
+        "sensitivity": null,
+        "specificity": 0.45
+      },
+      "swinv2_tiny": {
+        "roc_auc": null,
+        "sensitivity": null,
+        "specificity": 0.5
+      },
+      "ensemble": {
+        "roc_auc": null,
+        "sensitivity": null,
+        "specificity": 0.75
+      }
+    },
+    "Density B": {
+      "n": 380,
+      "positive": 36,
+      "convnext_tiny_frozen": {
+        "roc_auc": 0.7525839793281655,
+        "sensitivity": 0.8611111111111112,
+        "specificity": 0.4186046511627907
+      },
+      "swinv2_tiny_frozen": {
+        "roc_auc": 0.7982073643410854,
+        "sensitivity": 0.8055555555555556,
+        "specificity": 0.4186046511627907
+      },
+      "convnext_tiny": {
+        "roc_auc": 0.8582445090439277,
+        "sensitivity": 0.8611111111111112,
+        "specificity": 0.5755813953488372
+      },
+      "swinv2_tiny": {
+        "roc_auc": 0.9320897932816536,
+        "sensitivity": 0.9444444444444444,
+        "specificity": 0.5552325581395349
+      },
+      "ensemble": {
+        "roc_auc": 0.9128714470284237,
+        "sensitivity": 0.9166666666666666,
+        "specificity": 0.5813953488372093
+      }
+    },
+    "Density C": {
+      "n": 3060,
+      "positive": 308,
+      "convnext_tiny_frozen": {
+        "roc_auc": 0.737011807233464,
+        "sensitivity": 0.9253246753246753,
+        "specificity": 0.2565406976744186
+      },
+      "swinv2_tiny_frozen": {
+        "roc_auc": 0.7273305364693445,
+        "sensitivity": 0.8831168831168831,
+        "specificity": 0.30377906976744184
+      },
+      "convnext_tiny": {
+        "roc_auc": 0.7979025879643613,
+        "sensitivity": 0.935064935064935,
+        "specificity": 0.31068313953488375
+      },
+      "swinv2_tiny": {
+        "roc_auc": 0.8058141894442766,
+        "sensitivity": 0.9123376623376623,
+        "specificity": 0.3324854651162791
+      },
+      "ensemble": {
+        "roc_auc": 0.8156618091211116,
+        "sensitivity": 0.9383116883116883,
+        "specificity": 0.32776162790697677
+      }
+    },
+    "Density D": {
+      "n": 540,
+      "positive": 40,
+      "convnext_tiny_frozen": {
+        "roc_auc": 0.61355,
+        "sensitivity": 0.8,
+        "specificity": 0.308
+      },
+      "swinv2_tiny_frozen": {
+        "roc_auc": 0.5907,
+        "sensitivity": 0.65,
+        "specificity": 0.422
+      },
+      "convnext_tiny": {
+        "roc_auc": 0.626125,
+        "sensitivity": 0.75,
+        "specificity": 0.266
+      },
+      "swinv2_tiny": {
+        "roc_auc": 0.64925,
+        "sensitivity": 0.7,
+        "specificity": 0.282
+      },
+      "ensemble": {
+        "roc_auc": 0.6304500000000001,
+        "sensitivity": 0.7,
+        "specificity": 0.258
+      }
+    },
+    "With scar or skin marker": {
+      "n": 152,
+      "positive": 22,
+      "convnext_tiny_frozen": {
+        "roc_auc": 0.7968531468531469,
+        "sensitivity": 1.0,
+        "specificity": 0.26153846153846155
+      },
+      "swinv2_tiny_frozen": {
+        "roc_auc": 0.848951048951049,
+        "sensitivity": 1.0,
+        "specificity": 0.3
+      },
+      "convnext_tiny": {
+        "roc_auc": 0.8954545454545454,
+        "sensitivity": 0.9090909090909091,
+        "specificity": 0.4461538461538462
+      },
+      "swinv2_tiny": {
+        "roc_auc": 0.8500000000000001,
+        "sensitivity": 1.0,
+        "specificity": 0.3230769230769231
+      },
+      "ensemble": {
+        "roc_auc": 0.8874125874125874,
+        "sensitivity": 0.9545454545454546,
+        "specificity": 0.35384615384615387
+      }
+    },
+    "Without scar or skin marker": {
+      "n": 3848,
+      "positive": 362,
+      "convnext_tiny_frozen": {
+        "roc_auc": 0.7211347362615419,
+        "sensitivity": 0.9005524861878453,
+        "specificity": 0.280837636259323
+      },
+      "swinv2_tiny_frozen": {
+        "roc_auc": 0.7148190235290016,
+        "sensitivity": 0.8425414364640884,
+        "specificity": 0.33304647160068845
+      },
+      "convnext_tiny": {
+        "roc_auc": 0.7820437234335922,
+        "sensitivity": 0.9088397790055248,
+        "specificity": 0.3261617900172117
+      },
+      "swinv2_tiny": {
+        "roc_auc": 0.8007677909744741,
+        "sensitivity": 0.8867403314917127,
+        "specificity": 0.34853700516351116
+      },
+      "ensemble": {
+        "roc_auc": 0.8035900508109787,
+        "sensitivity": 0.9088397790055248,
+        "specificity": 0.3442340791738382
+      }
+    },
+    "Positive views with a marked finding": {
+      "n": 3973,
+      "positive": 357,
+      "convnext_tiny_frozen": {
+        "roc_auc": 0.7361454537567239,
+        "sensitivity": 0.9131652661064426,
+        "specificity": 0.28014380530973454
+      },
+      "swinv2_tiny_frozen": {
+        "roc_auc": 0.7348486961156143,
+        "sensitivity": 0.8599439775910365,
+        "specificity": 0.33185840707964603
+      },
+      "convnext_tiny": {
+        "roc_auc": 0.8048832918123001,
+        "sensitivity": 0.9131652661064426,
+        "specificity": 0.33047566371681414
+      },
+      "swinv2_tiny": {
+        "roc_auc": 0.8202391022780793,
+        "sensitivity": 0.907563025210084,
+        "specificity": 0.3476216814159292
+      },
+      "ensemble": {
+        "roc_auc": 0.8252793373986762,
+        "sensitivity": 0.9215686274509803,
+        "specificity": 0.34457964601769914
+      }
+    }
+  },
+  "flagged_positive_by_birads": {
+    "1": {
+      "n": 2682,
+      "convnext_tiny_frozen": 0.6968680089485458,
+      "swinv2_tiny_frozen": 0.6439224459358688,
+      "convnext_tiny": 0.6409395973154363,
+      "swinv2_tiny": 0.6211782252050708,
+      "ensemble": 0.6226696495152871
+    },
+    "2": {
+      "n": 934,
+      "convnext_tiny_frozen": 0.7858672376873662,
+      "swinv2_tiny_frozen": 0.7376873661670236,
+      "convnext_tiny": 0.7516059957173448,
+      "swinv2_tiny": 0.7419700214132763,
+      "ensemble": 0.7494646680942184
+    },
+    "3": {
+      "n": 186,
+      "convnext_tiny_frozen": 0.8548387096774194,
+      "swinv2_tiny_frozen": 0.7526881720430108,
+      "convnext_tiny": 0.8817204301075269,
+      "swinv2_tiny": 0.8494623655913979,
+      "ensemble": 0.8602150537634409
+    },
+    "4": {
+      "n": 152,
+      "convnext_tiny_frozen": 0.9407894736842105,
+      "swinv2_tiny_frozen": 0.9276315789473685,
+      "convnext_tiny": 0.9144736842105263,
+      "swinv2_tiny": 0.9144736842105263,
+      "ensemble": 0.9473684210526315
+    },
+    "5": {
+      "n": 46,
+      "convnext_tiny_frozen": 1.0,
+      "swinv2_tiny_frozen": 1.0,
+      "convnext_tiny": 1.0,
+      "swinv2_tiny": 1.0,
+      "ensemble": 1.0
+    }
+  }
+}
